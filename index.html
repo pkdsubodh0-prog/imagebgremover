@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BG Remover Ai</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor-glow"></div>
+    <div class="cursor-dot"></div>
+
+    <div class="wrapper">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> BG Remover <span>Ai</span>
+            </div>
+            <nav>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#" class="btn btn-outline" onclick="document.getElementById('file-upload').click()">Try Now</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section class="hero glass-panel">
+                <h1 class="gradient-text">BG Remover Ai</h1>
+                <p class="subtitle">Next-gen AI-powered background remover in one click. Clean, fast, and precise.</p>
+                
+                <div class="upload-container" id="upload-container">
+                    <input type="file" id="file-upload" accept="image/png, image/jpeg, image/webp" hidden>
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3>Click or Drag & Drop your image here</h3>
+                        <p class="supported-formats">Supported: JPG, PNG, WEBP (Max 10MB)</p>
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div class="loading-state hidden" id="loading-state">
+                        <div class="spinner"></div>
+                        <p>AI is processing your image...</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Section (Initially Hidden) -->
+            <section class="result-section hidden" id="result-section">
+                <h2 class="section-title">Your <span class="gradient-text">Result</span></h2>
+                
+                <div class="comparison-container glass-panel">
+                    <div class="slider-wrapper">
+                        <!-- Before Image -->
+                        <div class="img img-before" id="img-before-container">
+                            <img id="img-before" src="" alt="Original Image">
+                            <span class="label label-before">Original</span>
+                        </div>
+                        
+                        <!-- After Image -->
+                        <div class="img img-after" id="img-after-container">
+                            <img id="img-after" src="" alt="Removed Background Image">
+                            <span class="label label-after">Removed BG</span>
+                        </div>
+                        
+                        <!-- Slider handle -->
+                        <div class="slider-handle" id="slider-handle">
+                            <div class="slider-line"></div>
+                            <div class="slider-button">
+                                <i class="fa-solid fa-arrows-left-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Background Color Selector -->
+                <div class="bg-color-selector glass-panel">
+                    <p>Change Background Color:</p>
+                    <div class="color-options">
+                        <button class="color-btn active" data-color="transparent" style="background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 50% / 10px 10px;" title="Transparent"></button>
+                        <button class="color-btn" data-color="#ffffff" style="background: #ffffff;" title="White"></button>
+                        <button class="color-btn" data-color="#000000" style="background: #000000;" title="Black"></button>
+                        <button class="color-btn" data-color="#ff0000" style="background: #ff0000;" title="Red"></button>
+                        <button class="color-btn" data-color="#00ff00" style="background: #00ff00;" title="Green"></button>
+                        <button class="color-btn" data-color="#0000ff" style="background: #0000ff;" title="Blue"></button>
+                        <button class="color-btn" data-color="#D4AF37" style="background: #D4AF37;" title="Gold"></button>
+                        <div class="custom-color-wrapper">
+                            <input type="color" id="custom-color-picker" value="#bc13fe" title="Custom Color">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="reset-btn">
+                        <i class="fa-solid fa-rotate-left"></i> Try Another
+                    </button>
+                    <button class="btn btn-primary glow-btn" id="download-btn">
+                        <i class="fa-solid fa-download"></i> Download HD
+                    </button>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features" id="features">
+                <div class="feature-card glass-panel reveal">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3>Fast AI Processing</h3>
+                    <p>Our neural network extracts subjects in seconds with pixel-perfect precision.</p>
+                </div>
+                
+                <div class="feature-card glass-panel reveal">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+                    <h3>HD Quality</h3>
+                    <p>Download your results in maximum resolution without any watermark.</p>
+                </div>
+                
+                <div class="feature-card glass-panel reveal">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Your images are processed securely and never stored on our servers.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2026 AI Background Remover.</p>
+                <div class="developer-tag">
+                    Developed by <span class="gradient-text">Mr. Subodh</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
